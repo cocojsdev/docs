@@ -63,7 +63,7 @@ class LearnIntroductionPage {
                 </ul>
                 <Header3>创建装饰器</Header3>
                 <ul className={'list-disc pl-5'}>
-                    <li><Cd>createDecoratorExp</Cd>、<Cd>createPlaceholderDecoratorExp</Cd>：自定义装饰器。</li>
+                    <li><Cd>createDecoratorExp</Cd>、<Cd>metadataFor</Cd>：自定义装饰器；省略元数据类时创建占位装饰器，并通过 metadataFor 关联元数据类。</li>
                 </ul>
                 <Header3>运行时配置</Header3>
                 <ul className={'list-disc pl-5'}>
