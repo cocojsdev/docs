@@ -106,9 +106,9 @@ class Axios () {
 }
     `;
 
-    flowCode = `
-@flow()
-class LoginFlow {
+    serviceCode = `
+@service()
+class LoginService {
   @autowired()
   userApi: UserApi;
 
@@ -144,14 +144,14 @@ class Button () {
   router: Router;
 
   @autowired()
-  loginFlow: LoginFlow;
+  loginService: LoginService;
 
   @reactive()
   loading: boolean = false;
 
   clickLogin = async () => {
     this.loading = true;
-    const success = await this.loginFlow.login();
+    const success = await this.loginService.login();
     if (success) {
       this.router.navigateTo('/welcome')
     }
@@ -173,8 +173,8 @@ class Button () {
                 <HeaderBar />
                 <div className={'flex flex-col items-center py-20 dark:bg-gray-800 dark:text-secondary'}>
                     <div className={'text-7xl text-primary'}>coco-mvc</div>
-                    <div className={'text-3xl mt-4'}>
-                        <span className={'text-primary font-bold'}>统一、清爽</span>的前端框架
+                    <div className={'text-3xl mt-4 px-6 text-center'}>
+                        A frontend framework that makes <span className={'text-primary font-bold'}>AI-written code reliable.</span>
                     </div>
                     <div className={'flex justify-center mt-20'}>
                         <Button type={'primary'} onClick={this.clickQuickStart}>
@@ -271,7 +271,7 @@ class Button () {
                     <div className={'text-4xl text-primary m-2'}>与视图解耦</div>
                     <div className={'lg:flex my-10 px-10'}>
                         <div className={'lg:w-1/2 px-0 md:px-20 lg:px-0'}>
-                            <Code code={this.flowCode} />
+                            <Code code={this.serviceCode} />
                         </div>
                         <div
                             className={
@@ -279,7 +279,7 @@ class Button () {
                             }
                         >
                             <div>
-                                使用<span className={'text-primary'}>@flow</span>声明一个流程组件，统一编写业务逻辑。这很重要，因为业务逻辑不应该放在视图组件中、函数中、全局状态中，复用也更加轻便。
+                                使用<span className={'text-primary'}>@service</span>声明一个服务组件，统一编写业务逻辑。这很重要，因为业务逻辑不应该放在视图组件中、函数中、全局状态中，复用也更加轻便。
                                 <span className={'text-primary'}>也因为数据操作不能主动对视图组件赋值，所以不用担心触发重新渲染，</span>
                                 就像调用后端接口一样放心。
                             </div>
@@ -301,7 +301,7 @@ class Button () {
                         >
                             <div>
                                 借助<span className={'text-primary'}>@autowired()</span>装饰器， 视图组件
-                                可以方便的调用流程组件，流程组件可以方便的调用工具组件，无需操心其创建和初始化——
+                                可以方便的调用服务组件，服务组件可以方便的调用工具组件，无需操心其创建和初始化——
                                 <span className={'text-primary'}>一切由框架自动实例化和注入</span>。
                             </div>
                         </div>

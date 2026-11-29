@@ -44,9 +44,9 @@ class LearnIntroductionPage {
                     <li><Cd>@store</Cd>：标记全局响应式。</li>
                     <li><Cd>@router</Cd>、<Cd>@route</Cd>：标记路由。</li>
                 </ul>
-                <Header3>数据逻辑层</Header3>
+                <Header3>服务层（业务层）</Header3>
                 <ul className={'list-disc pl-5'}>
-                    <li><Cd>@flow</Cd>：标记流程组件，流程是专门描述数据业务逻辑的地方。</li>
+                    <li><Cd>@service</Cd>：标记服务组件，与后端 MVC 的 Service 层一致，负责提供单一业务模块的标准化接口与业务逻辑，供视图层调用并向下调用工具层。</li>
                 </ul>
                 <Header3>工具层</Header3>
                 <ul className={'list-disc pl-5'}>
@@ -63,7 +63,7 @@ class LearnIntroductionPage {
                 </ul>
                 <Header3>创建装饰器</Header3>
                 <ul className={'list-disc pl-5'}>
-                    <li><Cd>createDecoratorExp</Cd>、<Cd>createPlaceholderDecoratorExp</Cd>：自定义装饰器。</li>
+                    <li><Cd>createDecoratorExp</Cd>、<Cd>metadataFor</Cd>：自定义装饰器；省略元数据类时创建占位装饰器，并通过 metadataFor 关联元数据类。</li>
                 </ul>
                 <Header3>运行时配置</Header3>
                 <ul className={'list-disc pl-5'}>

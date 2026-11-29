@@ -9,15 +9,15 @@ importers:
   .:
     dependencies:
       '@cocojs/mvc':
-        specifier: 0.1.0-beta.13
-        version: 0.1.0-beta.13
+        specifier: 0.1.0-beta.15
+        version: 0.1.0-beta.15
       coco-official-website-kit:
-        specifier: ^0.0.69
-        version: 0.0.69(@cocojs/mvc@0.1.0-beta.13)
+        specifier: ^0.0.71
+        version: 0.0.71(@cocojs/mvc@0.1.0-beta.15)
     devDependencies:
       '@cocojs/cli':
-        specifier: 0.1.0-beta.25
-        version: 0.1.0-beta.25(@babel/core@7.29.0)(tslib@2.8.1)(webpack@5.104.1)
+        specifier: 0.1.0-beta.27
+        version: 0.1.0-beta.27(@babel/core@7.29.0)(tslib@2.8.1)(webpack@5.104.1)
       '@tailwindcss/postcss':
         specifier: ^4.1.18
         version: 4.1.18
@@ -76,18 +76,8 @@ packages:
     resolution: {integrity: sha512-JYtls3hqi15fcx5GaSNL7SCTJ2MNmjrkHXg4FSpOA/grxK8KwyZ5bubHsCq8FXCkua6xhuaaBit+3b7+VZRfcA==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/helper-create-class-features-plugin@7.28.6':
-    resolution: {integrity: sha512-dTOdvsjnG3xNT9Y0AUg1wAl38y+4Rl4sf9caSQZOXdNqVn+H+HbbJ4IyyHaIqNR6SW9oJpA/RuRjsjCw2IdIow==}
-    engines: {node: '>=6.9.0'}
-    peerDependencies:
-      '@babel/core': ^7.0.0
-
   '@babel/helper-globals@7.28.0':
     resolution: {integrity: sha512-+W6cISkXFa1jXsDEdYA8HeevQT/FULhxzR99pxphltZcVaugps53THCeiWA8SguxxpSp3gKPiuYfSWopkLQ4hw==}
-    engines: {node: '>=6.9.0'}
-
-  '@babel/helper-member-expression-to-functions@7.28.5':
-    resolution: {integrity: sha512-cwM7SBRZcPCLgl8a7cY0soT1SptSzAlMH39vwiRpOQkJlh53r5hdHwLSCZpQdVLT39sZt+CRpNwYG4Y2v77atg==}
     engines: {node: '>=6.9.0'}
 
   '@babel/helper-module-imports@7.28.6':
@@ -100,22 +90,8 @@ packages:
     peerDependencies:
       '@babel/core': ^7.0.0
 
-  '@babel/helper-optimise-call-expression@7.27.1':
-    resolution: {integrity: sha512-URMGH08NzYFhubNSGJrpUEphGKQwMQYBySzat5cAByY1/YgIRkULnIy3tAMeszlL/so2HbeilYloUmSpd7GdVw==}
-    engines: {node: '>=6.9.0'}
-
   '@babel/helper-plugin-utils@7.28.6':
     resolution: {integrity: sha512-S9gzZ/bz83GRysI7gAD4wPT/AI3uCnY+9xn+Mx/KPs2JwHJIz1W8PZkg2cqyt3RNOBM8ejcXhV6y8Og7ly/Dug==}
-    engines: {node: '>=6.9.0'}
-
-  '@babel/helper-replace-supers@7.28.6':
-    resolution: {integrity: sha512-mq8e+laIk94/yFec3DxSjCRD2Z0TAjhVbEJY3UQrlwVo15Lmt7C2wAUbK4bjnTs4APkwsYLTahXRraQXhb1WCg==}
-    engines: {node: '>=6.9.0'}
-    peerDependencies:
-      '@babel/core': ^7.0.0
-
-  '@babel/helper-skip-transparent-expression-wrappers@7.27.1':
-    resolution: {integrity: sha512-Tub4ZKEXqbPjXgWLl2+3JpQAYBJ8+ikpQ2Ocj/q/r0LwE3UhENh7EUabyHjz2kCEsrRY83ew2DQdHluuiDQFzg==}
     engines: {node: '>=6.9.0'}
 
   '@babel/helper-string-parser@7.27.1':
@@ -138,18 +114,6 @@ packages:
     resolution: {integrity: sha512-IyDgFV5GeDUVX4YdF/3CPULtVGSXXMLh1xVIgdCgxApktqnQV0r7/8Nqthg+8YLGaAtdyIlo2qIdZrbCv4+7ww==}
     engines: {node: '>=6.0.0'}
     hasBin: true
-
-  '@babel/plugin-proposal-decorators@7.29.0':
-    resolution: {integrity: sha512-CVBVv3VY/XRMxRYq5dwr2DS7/MvqPm23cOCjbwNnVrfOqcWlnefua1uUs0sjdKOGjvPUG633o07uWzJq4oI6dA==}
-    engines: {node: '>=6.9.0'}
-    peerDependencies:
-      '@babel/core': ^7.0.0-0
-
-  '@babel/plugin-syntax-decorators@7.28.6':
-    resolution: {integrity: sha512-71EYI0ONURHJBL4rSFXnITXqXrrY8q4P0q006DPfN+Rk+ASM+++IBXem/ruokgBZR8YNEWZ8R6B+rCb8VcUTqA==}
-    engines: {node: '>=6.9.0'}
-    peerDependencies:
-      '@babel/core': ^7.0.0-0
 
   '@babel/plugin-syntax-jsx@7.28.6':
     resolution: {integrity: sha512-wgEmr06G6sIpqr8YDwA2dSRTE3bJ+V0IfpzfSY3Lfgd7YWOaAdlykvJi13ZKBt8cZHfgH1IXN+CL656W3uUa4w==}
@@ -175,21 +139,21 @@ packages:
     resolution: {integrity: sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==}
     engines: {node: '>=6.9.0'}
 
-  '@cocojs/bundle-rollup@0.0.1-beta.12':
-    resolution: {integrity: sha512-9X4xl3Etn+IqnGoTpk99AuA9RHXQfJWC6w/zCaGG35ugN6sSbC8eIG+4/wKhdvstQrbElwIpD7e7dMpz5H0+qw==}
+  '@cocojs/bundle-rollup@0.0.1-beta.13':
+    resolution: {integrity: sha512-S+t3PmyM4ApyOpyLyNGufudXik99r3xicA/awRWNtRp+FnifIvRv2Iget+RvR/MXPSWRczs/tsUY14tyYzGUXA==}
 
-  '@cocojs/bundle-webpack@0.0.1-beta.10':
-    resolution: {integrity: sha512-b1NTOC3MDpcBSvZ5xSiEQelCl1qWxvKePM7P5y8MBP3X2avrsVuGR8KjLdrYhlBYeNKihcLT7D27nGK2YHN81g==}
+  '@cocojs/bundle-webpack@0.0.1-beta.11':
+    resolution: {integrity: sha512-J+TatrQHl5WkecBxgFOY8k2oSmydn5KXQvsVCuzhDeUhtuf8AAa0jp3mPcR0y4ph3Ko8lirSPGvKxnCa+6UUQw==}
 
-  '@cocojs/cli@0.1.0-beta.25':
-    resolution: {integrity: sha512-0P4oHWBcTAV/F+F9Fnre3EzUKjOgoGnwiEghOtvlcooecyixxgCrytVdCWhhWUdB/1gSv/tnEEE9rR5he8ox1w==}
+  '@cocojs/cli@0.1.0-beta.27':
+    resolution: {integrity: sha512-ZLd7Vk5qgtGZvBRYcQb+4cRqPet4e2JGRqSVWX3c6VDCng+lVxPRG43ruRW3it6selQbgdqc4RiTJJcIP0KwmQ==}
     hasBin: true
 
-  '@cocojs/compiler@0.1.0-beta.202601082203':
-    resolution: {integrity: sha512-2Mm/kIIr4hfGNfK56kvDNThb7vpwB4M4K34u00FEpY48Q4jmR3qd5WkjZ8qbAI00FrDDfWdNoaCJFOMV761TnA==}
+  '@cocojs/compiler@0.1.0-beta.202601082204':
+    resolution: {integrity: sha512-tw/XXkMKB89h40LrBTTz+duZzlhpnrUXfj06rp3sQ5BUyaZanBBw4AtIxIraxJ0GvhIgLjzC89+5SzcCko1llQ==}
 
-  '@cocojs/mvc@0.1.0-beta.13':
-    resolution: {integrity: sha512-5v6NYzs/rrc+O99MALIDBtnRoyvTvdsGFmksMLM78r6x9frsD+W707rkPjNgiCkLVvC02tCFhK8E22qZtoulPQ==}
+  '@cocojs/mvc@0.1.0-beta.15':
+    resolution: {integrity: sha512-ZQhR0TmLpRi0Hpf4NewQRZTN44aWDRrKFDDBKz+akquD6ZDM5SUQRZwYNubndoX9MUb1RnD+U3HSXCI4gPVcTw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -902,10 +866,10 @@ packages:
     resolution: {integrity: sha512-neHB9xuzh/wk0dIHweyAXv2aPGZIVk3pLMe+/RNzINf17fe0OG96QroktYAUm7SM1PBnzTabaLboqqxDyMU+SQ==}
     engines: {node: '>=6'}
 
-  coco-official-website-kit@0.0.69:
-    resolution: {integrity: sha512-311gDWYreBo+3O5egi6r6KB5334XbmdSmBNodGH0a+aDECifiKSNb2vX24LYqEiqWeKm5ks8F5Ed72G6WeYQtg==}
+  coco-official-website-kit@0.0.71:
+    resolution: {integrity: sha512-UANe3fFAbwSLRNwsVcKmDESU2HbR06t4rAT8KhW/4+hXGuJm1KUJ0PoYw+kq5tIKGDVw/kXUIysK4oXnH22QFQ==}
     peerDependencies:
-      '@cocojs/mvc': 0.1.0-beta.13
+      '@cocojs/mvc': 0.1.0-beta.15
 
   colorette@2.0.20:
     resolution: {integrity: sha512-IfEDxwoWIjkeXL1eXcDiow4UbKjhLdq6/EuSVR9GMN7KVH3r9gQ83e73hsz1Nd1T3ijd5xv1wcWRYO+D6kCI2w==}
@@ -2212,27 +2176,7 @@ snapshots:
       lru-cache: 5.1.1
       semver: 6.3.1
 
-  '@babel/helper-create-class-features-plugin@7.28.6(@babel/core@7.29.0)':
-    dependencies:
-      '@babel/core': 7.29.0
-      '@babel/helper-annotate-as-pure': 7.27.3
-      '@babel/helper-member-expression-to-functions': 7.28.5
-      '@babel/helper-optimise-call-expression': 7.27.1
-      '@babel/helper-replace-supers': 7.28.6(@babel/core@7.29.0)
-      '@babel/helper-skip-transparent-expression-wrappers': 7.27.1
-      '@babel/traverse': 7.29.0
-      semver: 6.3.1
-    transitivePeerDependencies:
-      - supports-color
-
   '@babel/helper-globals@7.28.0': {}
-
-  '@babel/helper-member-expression-to-functions@7.28.5':
-    dependencies:
-      '@babel/traverse': 7.29.0
-      '@babel/types': 7.29.0
-    transitivePeerDependencies:
-      - supports-color
 
   '@babel/helper-module-imports@7.28.6':
     dependencies:
@@ -2250,27 +2194,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/helper-optimise-call-expression@7.27.1':
-    dependencies:
-      '@babel/types': 7.29.0
-
   '@babel/helper-plugin-utils@7.28.6': {}
-
-  '@babel/helper-replace-supers@7.28.6(@babel/core@7.29.0)':
-    dependencies:
-      '@babel/core': 7.29.0
-      '@babel/helper-member-expression-to-functions': 7.28.5
-      '@babel/helper-optimise-call-expression': 7.27.1
-      '@babel/traverse': 7.29.0
-    transitivePeerDependencies:
-      - supports-color
-
-  '@babel/helper-skip-transparent-expression-wrappers@7.27.1':
-    dependencies:
-      '@babel/traverse': 7.29.0
-      '@babel/types': 7.29.0
-    transitivePeerDependencies:
-      - supports-color
 
   '@babel/helper-string-parser@7.27.1': {}
 
@@ -2286,20 +2210,6 @@ snapshots:
   '@babel/parser@7.29.0':
     dependencies:
       '@babel/types': 7.29.0
-
-  '@babel/plugin-proposal-decorators@7.29.0(@babel/core@7.29.0)':
-    dependencies:
-      '@babel/core': 7.29.0
-      '@babel/helper-create-class-features-plugin': 7.28.6(@babel/core@7.29.0)
-      '@babel/helper-plugin-utils': 7.28.6
-      '@babel/plugin-syntax-decorators': 7.28.6(@babel/core@7.29.0)
-    transitivePeerDependencies:
-      - supports-color
-
-  '@babel/plugin-syntax-decorators@7.28.6(@babel/core@7.29.0)':
-    dependencies:
-      '@babel/core': 7.29.0
-      '@babel/helper-plugin-utils': 7.28.6
 
   '@babel/plugin-syntax-jsx@7.28.6(@babel/core@7.29.0)':
     dependencies:
@@ -2340,11 +2250,10 @@ snapshots:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
 
-  '@cocojs/bundle-rollup@0.0.1-beta.12(@babel/core@7.29.0)':
+  '@cocojs/bundle-rollup@0.0.1-beta.13(@babel/core@7.29.0)':
     dependencies:
-      '@babel/plugin-proposal-decorators': 7.29.0(@babel/core@7.29.0)
       '@babel/plugin-transform-react-jsx': 7.28.6(@babel/core@7.29.0)
-      '@cocojs/compiler': 0.1.0-beta.202601082203
+      '@cocojs/compiler': 0.1.0-beta.202601082204
       '@rollup/plugin-babel': 6.1.0(@babel/core@7.29.0)(rollup@4.57.1)
       '@rollup/plugin-node-resolve': 16.0.3(rollup@4.57.1)
       rollup: 4.57.1
@@ -2353,11 +2262,10 @@ snapshots:
       - '@types/babel__core'
       - supports-color
 
-  '@cocojs/bundle-webpack@0.0.1-beta.10(@babel/core@7.29.0)(tslib@2.8.1)':
+  '@cocojs/bundle-webpack@0.0.1-beta.11(@babel/core@7.29.0)(tslib@2.8.1)':
     dependencies:
-      '@babel/plugin-proposal-decorators': 7.29.0(@babel/core@7.29.0)
       '@babel/plugin-transform-react-jsx': 7.28.6(@babel/core@7.29.0)
-      '@cocojs/compiler': 0.1.0-beta.202601082203
+      '@cocojs/compiler': 0.1.0-beta.202601082204
       babel-loader: 10.0.0(@babel/core@7.29.0)(webpack@5.104.1)
       webpack: 5.104.1
       webpack-dev-server: 5.2.3(tslib@2.8.1)(webpack@5.104.1)
@@ -2374,10 +2282,10 @@ snapshots:
       - utf-8-validate
       - webpack-cli
 
-  '@cocojs/cli@0.1.0-beta.25(@babel/core@7.29.0)(tslib@2.8.1)(webpack@5.104.1)':
+  '@cocojs/cli@0.1.0-beta.27(@babel/core@7.29.0)(tslib@2.8.1)(webpack@5.104.1)':
     dependencies:
-      '@cocojs/bundle-rollup': 0.0.1-beta.12(@babel/core@7.29.0)
-      '@cocojs/bundle-webpack': 0.0.1-beta.10(@babel/core@7.29.0)(tslib@2.8.1)
+      '@cocojs/bundle-rollup': 0.0.1-beta.13(@babel/core@7.29.0)
+      '@cocojs/bundle-webpack': 0.0.1-beta.11(@babel/core@7.29.0)(tslib@2.8.1)
       chokidar: 4.0.3
       fs-extra: 11.3.3
       html-webpack-plugin: 5.6.6(webpack@5.104.1)
@@ -2396,11 +2304,11 @@ snapshots:
       - webpack
       - webpack-cli
 
-  '@cocojs/compiler@0.1.0-beta.202601082203':
+  '@cocojs/compiler@0.1.0-beta.202601082204':
     dependencies:
       typescript: 5.3.3
 
-  '@cocojs/mvc@0.1.0-beta.13': {}
+  '@cocojs/mvc@0.1.0-beta.15': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -3145,9 +3053,9 @@ snapshots:
       kind-of: 6.0.3
       shallow-clone: 3.0.1
 
-  coco-official-website-kit@0.0.69(@cocojs/mvc@0.1.0-beta.13):
+  coco-official-website-kit@0.0.71(@cocojs/mvc@0.1.0-beta.15):
     dependencies:
-      '@cocojs/mvc': 0.1.0-beta.13
+      '@cocojs/mvc': 0.1.0-beta.15
 
   colorette@2.0.20: {}
 

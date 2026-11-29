@@ -67,7 +67,7 @@ class HeaderBar {
                 >
                     <div className={'cursor-pointer'} onClick={this.clickVersion}>
                         当前版本：
-                        <span>v0.1.0-beta.13</span>
+                        <span>v0.1.0-beta.15</span>
                     </div>
                     <div className={'flex justify-center'}>
                         {

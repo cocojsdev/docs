@@ -76,11 +76,12 @@ class Target extends Metadata {}
     `;
 
     targetDecorator1: string = `
-import { Metadata } from '@cocojs/mvc';
+import { Metadata, createDecoratorExp, metadataFor, PlaceholderDecoratorExp } from '@cocojs/mvc';
 
-const target: DecoratorExpWithDecoratorSelf<Type[]> = createPlaceholderDecoratorExp();
+const target: PlaceholderDecoratorExp<Type[]> = createDecoratorExp<Type[]>();
 
-@target.decorateSelf([Type.Class])
+@metadataFor(target)
+@target([Type.Class])
 class Target extends Metadata {
     static Type = Type;
 
@@ -100,19 +101,21 @@ export { Target, target };
                 <Code code={this.debouncedDecoratorCode} />
                 第二步：添加后置处理函数
                 <Code code={this.debouncedPostConstructCode} />
-                <Header2>createPlaceholderDecoratorExp</Header2>
+                <Header2>createDecoratorExp 占位装饰器</Header2>
                 上面例子使用<Cd>createDecoratorExp</Cd>
                 创建一个装饰器，这个方法适合先定义元数据类再生成对应的装饰器场景。
                 但有些时候可能需要装饰器装饰自己元数据类的情况，例如<Cd>@target</Cd>
                 装饰器，这个装饰器的作用是表明装饰器的装饰目标的，但Target本身也需要添加@target装饰器，表明
-                <Cd>@target</Cd>装饰器只能装饰类。 这时候<Cd>createDecoratorExp</Cd>
-                就不能满足要求了：
+                <Cd>@target</Cd>装饰器只能装饰类。 由于Target必须在装饰器表达式之后定义，直接传入元数据类
+                无法满足要求：
                 <Code code={this.targetDecorator} />
-                解决方法是先创建一个占位的装饰器表达式，然后关联自身对应的元数据类的时候使用特殊的装饰器，例如：
+                解决方法是不传元数据类，先创建一个占位的装饰器表达式，然后在元数据类上通过<Cd>metadataFor</Cd>
+                关联装饰器表达式，并用常规装饰器为元数据类自身添加装饰器，例如：
                 <Code code={this.targetDecorator1} />
-                <Cd>createPlaceholderDecoratorExp</Cd>的作用就是创建一个占位的装饰器表达式，同时使用
-                <Cd>@decorateSelf</Cd>装饰器为自己添加装饰器的同时，告诉框架@target和Target 的关联关系，
-                <Cd>@target.decorateSelf</Cd>和<Cd>@target</Cd>的参数类型是一样的。
+                <Cd>createDecoratorExp</Cd>省略元数据类时创建的就是占位装饰器表达式。
+                <Cd>metadataFor</Cd>声明被装饰类是哪个装饰器表达式的元数据类，<Cd>@target([Type.Class])</Cd>
+                则和装饰其他类一样，为元数据类自身添加装饰器；
+                <Cd>@metadataFor(target)</Cd>中的参数就是装饰器表达式，与<Cd>@target</Cd>的参数无关。
                 <Card>
                     元数据类也是类，也可以添加类装饰器，例如上面的View元数据类，有一个@target装饰器，用于表示@view装饰器只能作为类装饰器。
                     但元数据类暂时只支持类装饰器

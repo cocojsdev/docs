@@ -1,8 +1,8 @@
-import { flow, autowired, LocalStorage } from '@cocojs/mvc';
+import { service, autowired, LocalStorage } from '@cocojs/mvc';
 import LoginApi from '@/api/login-api';
 
-@flow()
-class LoginFlow {
+@service()
+class LoginService {
     @autowired()
     loginApi: LoginApi;
 
@@ -20,4 +20,4 @@ class LoginFlow {
     }
 }
 
-export default LoginFlow;
+export default LoginService;
