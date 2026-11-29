@@ -71,7 +71,7 @@ class LearnAdvanceComponentInstantiationPage {
                             <Cd>@autowired</Cd>字段
                         </li>
                         <li>
-                            （框架内部或项目中）任何组件A有<Cd>@constructParam</Cd>
+                            （框架内部或项目中）任何组件A有<Cd>@constructorInject</Cd>
                             装饰器且构造函数入参是组件B，那么实例化A的同时也要实例化组件B
                         </li>
                         <li>
@@ -87,8 +87,8 @@ class LearnAdvanceComponentInstantiationPage {
                             <li>视图组件不会实例化子组件</li>
                             <li>如果子组件只有一个，直接实例化子类</li>
                             <li>
-                                如果子组件存在多个，需要使用<Cd>@qualify</Cd>装饰器或动态配置中
-                                <Cd>qualify</Cd>指定具体的子类id
+                                如果子组件存在多个，需要使用<Cd>@qualifier</Cd>装饰器或动态配置中
+                                <Cd>qualifier</Cd>指定具体的子类id
                             </li>
                         </ul>
                     </div>

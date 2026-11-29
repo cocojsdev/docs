@@ -2,7 +2,7 @@ import { route, page, reactive, bind, Router, autowired } from '@cocojs/mvc';
 import SideMenu from '@/view/side-menu';
 import { Header1, Header2, Header3, Code, Cd, CodePanel, Button, Card, Table } from 'coco-official-website-kit';
 import ContentLayout from '@/layout/content-layout';
-import LoginFlow from '@/flow/login-flow';
+import LoginService from '@/service/login-service';
 
 @route('/learn/di')
 @page()
@@ -92,21 +92,21 @@ class Router {
     ];
 
     dataSource = [
-        { level: '视图层', care: '1.UI渲染和交互', 'no-care': '1.数据流程' },
-        { level: '数据逻辑层', care: '1.为视图层提供接口；2.数据业务', 'no-care': '1.UI；2.工具实现' },
-        { level: '工具层', care: '1.为视图层和流程层提供接口；2.标准实现（业务无关）', 'no-care': '1.UI；2.业务流程' },
+        { level: '视图层', care: '1.UI渲染和交互', 'no-care': '1.业务逻辑' },
+        { level: '服务层', care: '1.为视图层提供标准化业务接口；2.封装业务逻辑', 'no-care': '1.UI；2.工具实现' },
+        { level: '工具层', care: '1.为视图层和服务层提供接口；2.标准实现（业务无关）', 'no-care': '1.UI；2.业务逻辑' },
     ];
 
     @autowired()
     router: Router;
     @autowired()
-    loginFlow: LoginFlow;
+    loginService: LoginService;
     @reactive()
     loggingIn: boolean = false;
 
     clickLogin = async () => {
         this.loggingIn = true;
-        await this.loginFlow.login();
+        await this.loginService.login();
         this.router.navigateTo('/login-success');
         this.loggingIn = false;
     };
@@ -121,16 +121,16 @@ class Router {
             host: <Cd>view</Cd>,
             inject: (
                 <div>
-                    <Cd>component</Cd>、<Cd>util</Cd>、<Cd>flow</Cd>、<Cd>globalData</Cd>、<Cd>router</Cd>、
+                    <Cd>component</Cd>、<Cd>util</Cd>、<Cd>service</Cd>、<Cd>globalData</Cd>、<Cd>router</Cd>、
                     <Cd>store</Cd>、<Cd>view</Cd>
                 </div>
             ),
         },
         {
-            host: <Cd>flow</Cd>,
+            host: <Cd>service</Cd>,
             inject: (
                 <div>
-                    <Cd>flow</Cd>、<Cd>util</Cd>、<Cd>globalData</Cd>、<Cd>component</Cd>
+                    <Cd>service</Cd>、<Cd>util</Cd>、<Cd>globalData</Cd>、<Cd>component</Cd>
                 </div>
             ),
         },

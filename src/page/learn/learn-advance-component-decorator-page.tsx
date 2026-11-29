@@ -21,7 +21,7 @@ component
     |    +---sessionStorage
     |    +---cookie
     |
-    +---flow
+    +---service
     |
     +---store
     |
@@ -56,7 +56,7 @@ component
                     <li>@view</li>
                     <li>@page</li>
                     <li>@layout</li>
-                    <li>@flow</li>
+                    <li>@service</li>
                     <li>@globalData</li>
                     <li>@render</li>
                     <li>@api</li>
@@ -104,7 +104,7 @@ component
                         </ul>
                     </li>
                     <li>
-                        <Cd>@flow</Cd>数据逻辑组件装饰器
+                        <Cd>@service</Cd>服务组件装饰器，用于封装单一业务模块的标准化接口与业务逻辑
                     </li>
                     <li>
                         <Cd>@store</Cd>视图层全局状态组件装饰器

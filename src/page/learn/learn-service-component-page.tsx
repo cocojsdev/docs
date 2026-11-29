@@ -3,15 +3,15 @@ import SideMenu from '@/view/side-menu';
 import { Header1, Code, Card, Cd, Header2, Header3 } from 'coco-official-website-kit';
 import ContentLayout from '@/layout/content-layout';
 
-@route('/learn/flow-component')
+@route('/learn/service-component')
 @page()
-class LearnFlowComponentPage {
+class LearnServiceComponentPage {
     code = `
-import {flow, autowired, LocalStorage} from "@cocojs/mvc";
+import {service, autowired, LocalStorage} from "@cocojs/mvc";
 import LoginApi from "@/api/login-api";
 
-@flow()
-class LoginFlow {
+@service()
+class LoginService {
   // 忽略LoginApi和LocalStorage的具体实现
   loginApi: LoginApi;
   localStorage: LocalStorage;
@@ -50,13 +50,13 @@ class LoginFlow {
   }
 }
 
-export default LoginFlow;
+export default LoginService;
   `;
 
     render() {
         return (
             <ContentLayout sideMenu={<SideMenu />}>
-                <Header1>数据流组件</Header1>
+                <Header1>服务组件</Header1>
                 <Header2>副作用</Header2>
                 <div>
                     在前端领域中，我们经常听到一个概念叫副作用，指的是渲染过程中调用外部API的操作，例如：调用
@@ -97,45 +97,46 @@ export default LoginFlow;
                     </ul>
                     举一个例子来说剥离数据副作用的用处：假设需要提供2种登录方式：账密登录和单点登录，那么大体的代码如下：
                     <Code code={this.code} />
-                    这里使用一个类包含了所有登录流程，<Cd>LoginApi</Cd>和
+                    这里使用一个服务类封装了登录模块的标准化业务接口与逻辑，<Cd>LoginApi</Cd>和
                     <Cd>LocalStorage</Cd>
-                    只提供基本实现，暂时忽略，重点是任意视图组件都可以复用这 2 个接口且不会导致页面重新渲染，
-                    将来如果需要添加扫码登录，只需要添加一个扫码登录方法即可，非常清晰。
-                    总结一下拆分出数据副作用的好处：
+                    属于工具层，只提供基础能力。重点是任意视图组件都可以直接复用这些标准化的业务接口且不会导致页面意外重新渲染；
+                    将来如果需要添加扫码登录，只需要在 <Cd>LoginService</Cd> 中新增一个扫码登录方法即可，非常清晰。
+                    总结一下拆分出服务层（Service）的好处：
                     <ol className={'list-disc pl-5'}>
-                        <li>数据流高内聚，易于扩展</li>
-                        <li>数据流比复用视图组件复用维度更小、更精确</li>
-                        <li>不用担心页面重新渲染</li>
+                        <li>单一业务模块高内聚，接口标准化，易于扩展</li>
+                        <li>比复用视图组件粒度更小、更精确，与具体 UI 解耦</li>
+                        <li>不用担心触发不必要的页面重新渲染</li>
                     </ol>
-                    coco-mvc提供了<Cd>@flow</Cd>
-                    装饰器标记数据流组件，或者说封装数据的处理流程，这也是取名 flow 的原因。
+                    coco-mvc 提供了 <Cd>@service</Cd> 装饰器标记服务组件，定位与后端 MVC 框架中的 Service 层完全一致：
+                    用于提供单一业务模块的所有接口与业务逻辑，向上被视图层调用，向下调用工具层（<Cd>@util</Cd>、<Cd>@api</Cd> 等）。
                     <Card>
                         <div>
-                            coco-mvc认为UI副作用和数据副作用的影响范围是不同的，使用场景也是不同的：UI
-                            副作用适合封装视图层的业务逻辑，而数据副作用适合封装数据处理的流程。
+                            在传统后端 MVC 中，Controller 是接入层，用于抹平不同的接入方式与参数格式，Service 则提供标准化的业务服务。
+                            对应到 coco-mvc 中，<strong>View 层就是接入层</strong>，负责用户交互和视图数据格式化；
+                            <strong>Service 层提供标准化的业务服务</strong>，向上承接 View 层调用，向下编排 Util 工具层。
                         </div>
                         <div>
-                            在软件工程领域，我们希望UI和业务分离，并确保页面单向调用业务逻辑提供的接口，因为页面是变化无常的，而业务逻辑相对稳定，让不稳定的页面依赖稳定的业务逻辑，有助于提升代码的可维护性。
+                            在软件工程领域，我们希望 UI 和业务分离，并确保视图层单向依赖服务层提供的接口——因为页面变化频繁，而业务逻辑相对稳定，让不稳定的页面依赖稳定的服务，有助于大幅提升代码的可维护性。
                         </div>
                     </Card>
                 </div>
                 <Header2>使用场景</Header2>
-                很多情况下，后端接口返回的数据可以直接用来渲染页面，导致前端的逻辑封装单元是视图组件，但确实也存在一些复杂的场景，例如：
+                很多情况下，后端接口返回的数据可以直接用来渲染页面，但确实也存在不少需要沉淀业务服务的场景，例如：
                 <ul className={'list-disc pl-5'}>
-                    <li>需要顺序或并发调用多个后端接口</li>
+                    <li>需要顺序或并发编排多个后端接口（<Cd>@api</Cd>）</li>
                     <li>
-                        需要调用localStorage sessionStorage document setTimeout setInterval addEventListener等浏览器api
+                        需要组合调用 localStorage、sessionStorage、cookie 等浏览器存储或工具能力
                     </li>
-                    <li>需要处理复杂的业务逻辑或数据转换</li>
+                    <li>需要处理较复杂的业务逻辑、状态流转或数据转换，并供多个视图组件复用</li>
                 </ul>
                 <Card>
-                    如果后端接口返回的数据可以直接使用，还需要封装一个副作用组件吗？
-                    我们推荐是不需要，因为这样的封装是没有意义的，是为了封装而封装，视图组件同样可以直接调用后端接口组件，当业务变复杂，需要调用多个副作用了，那么再提取成
-                    flow 组件也不迟。
+                    如果某个业务模块非常简单，后端接口返回的数据可以直接使用，还需要封装一层 Service 吗？
+                    答案是<strong>不需要</strong>。对于过于简单的模块，强行增加一层封装没有意义，View 层完全可以直接调用 Util / Api 工具组件；当业务变复杂、需要编排多个工具或被多处复用时，再提取为
+                    Service 组件也不迟。
                 </Card>
             </ContentLayout>
         );
     }
 }
 
-export default LearnFlowComponentPage;
+export default LearnServiceComponentPage;

@@ -42,8 +42,8 @@ class SideMenu {
                     route: '/learn/router',
                 },
                 {
-                    name: '流程组件',
-                    route: '/learn/flow-component',
+                    name: '服务组件',
+                    route: '/learn/service-component',
                 },
                 {
                     name: '工具组件',
@@ -126,8 +126,8 @@ class SideMenu {
                     route: '/reference/layout',
                 },
                 {
-                    name: 'flow',
-                    route: '/reference/flow',
+                    name: 'service',
+                    route: '/reference/service',
                 },
                 {
                     name: 'api',

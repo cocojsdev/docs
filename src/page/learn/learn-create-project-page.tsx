@@ -29,7 +29,7 @@ projectRoot
     |      |---- layout
     |      |---- page
     |      |---- view
-    |      |---- flow
+    |      |---- service
     |      |---- api
     |      |---- component
     |      |---- application.ts
@@ -62,7 +62,7 @@ projectRoot
                     <li><Cd>/src/view</Cd>：通用视图组件根目录。</li>
                     <li><Cd>/src/page</Cd>：页面组件根目录。</li>
                     <li><Cd>/src/layout</Cd>：布局组件根目录。</li>
-                    <li><Cd>/src/flow</Cd>：流程组件根目录。</li>
+                    <li><Cd>/src/service</Cd>：服务组件根目录。</li>
                     <li><Cd>/src/util</Cd>：工具组件根目录。</li>
                     <li><Cd>/src/api</Cd>：接口组件根目录。</li>
                     <li><Cd>/src/component</Cd>：通用组件根目录。</li>
